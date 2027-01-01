@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Subscription – GA-EFB</title>
+  <meta name="description" content="Back from the payment page: return to GA-EFB.">
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/logo.svg" alt="">GA-EFB</a>
+      <nav><a href="connector.html">Connector</a><a href="./#price">Price</a><a href="guide.html">User guide</a><a href="support.html">Support</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="doc guide">
+      <!-- Stripe's pages come back here (cloud/rain-worker/src/stripe.js). -->
+      <div id="done">
+        <h1>Thank you</h1>
+        <p>You're subscribed to GA-EFB. Go back to GA-EFB on your PC: it unlocks by itself within a few seconds, and on your other devices too when you sign in with the same account.</p>
+        <p>You can close this page.</p>
+      </div>
+      <div id="cancelled" hidden>
+        <h1>Nothing has been paid</h1>
+        <p>You left the payment page, so you haven't been charged. Go back to GA-EFB if you'd like to try again.</p>
+      </div>
+      <div id="managed" hidden>
+        <h1>All done</h1>
+        <p>Go back to GA-EFB: any change you made shows in Settings &rarr; Subscription. You can close this page.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Leon Giscombe · GA-EFB · <a href="mailto:support@ga-efb.co.uk">support@ga-efb.co.uk</a></span>
+      <nav><a href="connector.html">Connector</a><a href="guide.html">User guide</a><a href="support.html">Support</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var show = q.get("cancelled") ? "cancelled" : q.get("managed") ? "managed" : "done";
+      ["done", "cancelled", "managed"].forEach(function (id) { document.getElementById(id).hidden = id !== show; });
+    })();
+  </script>
+</body>
+</html>
